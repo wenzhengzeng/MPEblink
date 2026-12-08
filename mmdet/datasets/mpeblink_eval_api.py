@@ -8,7 +8,6 @@ import datetime
 import time
 from collections import defaultdict
 from copy import deepcopy
-from numpy import *
 import pandas as pd
 
 class MPEblinkEval:
@@ -83,6 +82,7 @@ class MPEblinkEval:
         self.params = Params(iouType=iouType) # parameters
         self._paramsEval = {}               # parameters for evaluation
         self.stats = []                     # result summarization
+        self.ib_metrics = None              # populated by action_ap()
         self.ious = {}                      # ious between all gts and dts
         if not cocoGt is None:
             self.params.vidIds = sorted(cocoGt.getVidIds())
@@ -428,19 +428,19 @@ class MPEblinkEval:
                 ################################################
                 # extract the dt and gt of the instance-level TP predictions, in preparation for the subsequent calculation of the Blink-AP
                 E = [self.evalImgs[Nk + Na + i] for i in i_list]
-                
-                gt_match_info = np.concatenate([e['gtMatches'] for e in E], axis=1)
+                E = [e for e in E if e is not None]
+                gt_match_info = (np.concatenate([e['gtMatches'] for e in E], axis=1)
+                                 if E else np.zeros((len(_pe.iouThrs), 0)))
+                gt_ids = [gt_id for e in E for gt_id in e['gtIds']]
 
-                for iou in range(0,10):
-                    iou_type = 0.5 + iou*0.05
+                for iou, iou_type in enumerate(_pe.iouThrs):
                     gt_collection = []
                     dt_collection = []
                     for gt_index in range(0,len(gt_match_info[iou])):
                         matched_dt_id = int(gt_match_info[iou][gt_index])
                         if matched_dt_id == 0:
                             continue
-                        real_gt_id = gt_index+1
-                        self.cocoGt.loadAnns(real_gt_id)
+                        real_gt_id = gt_ids[gt_index]
                         gt_collection.append({'gt_ID':real_gt_id, 'blinks':self.cocoGt.loadAnns(real_gt_id)[0]['blinks']})
                         dt_collection.append({'gt_ID':real_gt_id, 'blinks':self.cocoDt.loadAnns(matched_dt_id)[0]['blinks_converted']})
                     self.blink_eval_info.append({'iou':iou_type, 'areaRng':_pe.areaRng[a0], 'dt_data':dt_collection, 'gt_data':gt_collection})
@@ -467,8 +467,8 @@ class MPEblinkEval:
                     tps = np.logical_and(               dtm,  np.logical_not(dtIg) )    # TP 
                     fps = np.logical_and(np.logical_not(dtm), np.logical_not(dtIg) )    # FP 
 
-                    tp_sum = np.cumsum(tps, axis=1).astype(dtype=np.float)  # accumulate TP
-                    fp_sum = np.cumsum(fps, axis=1).astype(dtype=np.float)
+                    tp_sum = np.cumsum(tps, axis=1).astype(dtype=float)  # accumulate TP
+                    fp_sum = np.cumsum(fps, axis=1).astype(dtype=float)
                     for t, (tp, fp) in enumerate(zip(tp_sum, fp_sum)):  # for each iou threshold
                         tp = np.array(tp)
                         fp = np.array(fp)
@@ -511,6 +511,31 @@ class MPEblinkEval:
         toc = time.time()
         print('DONE (t={:0.2f}s).'.format( toc-tic))
 
+    def _ib_instance_counts(self):
+        """Count non-ignored instances once, at box IoU .5 and maxDets 100."""
+        p = self._paramsEval
+        if p.iouType != 'bbox':
+            raise ValueError('IB requires bbox instance matching')
+        thresholds = np.flatnonzero(np.isclose(p.iouThrs, 0.5))
+        if len(thresholds) != 1 or max(p.maxDets) != 100:
+            raise ValueError('IB requires IoU 0.5 and maximum maxDets 100')
+        if 'all' not in p.areaRngLbl:
+            raise ValueError('IB requires the all-area range')
+        area = p.areaRng[p.areaRngLbl.index('all')]
+        threshold = thresholds[0]
+        tp = fp = fn = 0
+        for e in self.evalImgs:
+            if e is None or list(e['aRng']) != list(area):
+                continue
+            matched = np.asarray(e['dtMatches'][threshold, :100]) != 0
+            ignored = np.asarray(e['dtIgnore'][threshold, :100], dtype=bool)
+            gt_matched = np.asarray(e['gtMatches'][threshold]) != 0
+            gt_ignored = np.asarray(e['gtIgnore'], dtype=bool)
+            tp += int(np.count_nonzero(matched & ~ignored))
+            fp += int(np.count_nonzero(~matched & ~ignored))
+            fn += int(np.count_nonzero(~gt_matched & ~gt_ignored))
+        return {'TP': tp, 'FP': fp, 'FN': fn}
+
     def action_ap(self):
         # calculate Blink-AP
         index=0
@@ -518,6 +543,10 @@ class MPEblinkEval:
             index +=1
             if index>1: # Now we only focus on the cases where area type is 'all', and print the Blink-AP under Instance-level IoU = 0.5
                 break
+            if (not np.isclose(config['iou'], 0.5) or
+                    list(config['areaRng']) != list(self._paramsEval.areaRng[
+                        self._paramsEval.areaRngLbl.index('all')])):
+                raise ValueError('IB requires Blink-AP at instance IoU 0.5 and all areas')
             gt = np.empty(shape=[0, 3], dtype=int)
             for instance in config['gt_data']:
                 for blink_event in instance['blinks']:
@@ -543,6 +572,16 @@ class MPEblinkEval:
             print(f'Instance-level IoU={config["iou"]}, area@{config["areaRng"]}, Blink-AP@0.75={ap[5]}')
             print(f'Instance-level IoU={config["iou"]}, area@{config["areaRng"]}, Blink-AP@0.95={ap[-1]}')
             print(f'Instance-level IoU={config["iou"]}, area@{config["areaRng"]}, Blink-AP@0.5:0.95={ap.mean()}')
+            counts = self._ib_instance_counts()
+            tp, fp, fn = counts['TP'], counts['FP'], counts['FN']
+            factor = tp / (tp + 0.5 * fp + 0.5 * fn + 1e-6)
+            blink_ap = np.asarray([ap.mean(), ap[0], ap[5]])
+            ib = np.where(np.isfinite(blink_ap), blink_ap * factor, 0.0)
+            self.ib_metrics = {'counts': counts, 'instance_f1': factor,
+                               'IB': float(ib[0]), 'IB50': float(ib[1]),
+                               'IB75': float(ib[2])}
+            print(f'IB instance counts (IoU=0.5, all, maxDets=100): {counts}')
+            print(f'IB@0.5:0.95={ib[0]}, IB@0.5={ib[1]}, IB@0.75={ib[2]}')
 
 
     def compute_average_precision_detection(self, ground_truth, prediction, tiou_thresholds=np.linspace(0.5, 0.95, 10)):
@@ -614,8 +653,8 @@ class MPEblinkEval:
                 if fp[tidx, idx] == 0 and tp[tidx, idx] == 0:  # If a gt meets the threshold condition but has already been matched, the prediction is still FP
                     fp[tidx, idx] = 1
 
-        tp_cumsum = np.cumsum(tp, axis=1).astype(np.float)
-        fp_cumsum = np.cumsum(fp, axis=1).astype(np.float)
+        tp_cumsum = np.cumsum(tp, axis=1).astype(float)
+        fp_cumsum = np.cumsum(fp, axis=1).astype(float)
         recall_cumsum = tp_cumsum / npos  # Get the recall at each confidence level
 
         precision_cumsum = tp_cumsum / (tp_cumsum + fp_cumsum)  # Get the precision at each confidence level

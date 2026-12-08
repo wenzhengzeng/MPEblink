@@ -138,6 +138,27 @@ You can put some videos in `demo_video/source_video/` and get the visualization 
   bash tools/test_eval_instblink_plus.sh
   ```
 
+#### Evaluation metrics
+
+To evaluate an existing converted prediction file without running inference:
+
+```bash
+python tools/eval_mpeblink.py --json /path/to/test.json --results /path/to/converted.json
+```
+
+The evaluator prints Inst-AP and Blink-AP as before, and now also reports
+IB, IB50 and IB75 as fractions between 0 and 1. For each Blink-AP variant,
+`IB = Blink-AP * TP / (TP + 0.5 * FP + 0.5 * FN + 1e-6)`.
+TP and FP count predicted instances matched and unmatched respectively;
+FN counts **unmatched ground-truth instances**. The instance matching uses
+spatiotemporal face-box IoU 0.5, the all-area range and at most 100 detections
+per video. Blink-AP is calculated on matched instances across temporal IoU
+thresholds 0.50:0.05:0.95; IB50 and IB75 use the corresponding temporal AP.
+The instance IoU threshold is separate from any detector confidence or blink
+event extraction thresholds configured during inference/conversion. If no
+Blink-AP is defined, IB is reported as zero. Existing inference and prediction
+files do not need to be regenerated to recompute these metrics.
+
 #### Training
 
 * Download the pretrained [tevit_r50](https://github.com/hustvl/Storage/releases/download/v1.1.0/tevit_r50.pth) model and place it in the `pretrained_models` directory.
