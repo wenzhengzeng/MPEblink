@@ -13,35 +13,37 @@ Yuanbo Lian<sup>1</sup>,
 <a href="https://scholar.google.com/citations?user=396o2BAAAAAJ">Zhiguo Cao</a><sup>1</sup>,
 <br>
 <a href="https://scholar.google.com/citations?user=UX5N_FQAAAAJ">Zhiwen Fang</a><sup>3</sup>,
-Difei Gao<sup>2</sup>,
+<a href="https://scholar.google.com/citations?user=No9OsocAAAAJ">Difei Gao</a><sup>2</sup>,
 <a href="https://joeyzhouty.github.io/">Joey Tianyi Zhou</a><sup>4</sup>,
-Junsong Yuan<sup>5</sup></p>
+<a href="https://cse.buffalo.edu/~jsyuan/">Junsong Yuan</a><sup>5</sup></p>
 <p><sub><sup>1</sup>Huazhong University of Science and Technology, <sup>2</sup>National University of Singapore,<br><sup>3</sup>Southern Medical University, <sup>4</sup>A&#42;STAR, <sup>5</sup>University at Buffalo<br><sup>&#42;</sup>Core contributors and co-second authors &nbsp; <sup>‡</sup>Corresponding author</sub></p>
-<p><a href="docs/InstBlinkPP.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b" alt="Paper"></a>
-<a href="https://huggingface.co/datasets/Tao-HUST/MPEblink2.0"><img src="https://img.shields.io/badge/Dataset-MPEblink_2.0-1f6feb" alt="MPEblink 2.0 dataset"></a>
-<a href="https://pan.quark.cn/s/0caf047816e2"><img src="https://img.shields.io/badge/Model-Quark_Drive-e8710a" alt="Model"></a>
-<a href="#-instblink-training--inference-1"><img src="https://img.shields.io/badge/Code-Training_%26_Inference-2ea44f" alt="Code"></a></p>
+<p><a href="docs/InstBlinkPP.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTUgMWgxMGw1IDV2MTdINXpNMTQgM3Y0aDR6TTggMTF2Mmg5di0yek04IDE1djJoOXYtMnoiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg%3D%3D" alt="Paper"></a>
+<a href="https://huggingface.co/datasets/Tao-HUST/MPEblink2.0"><img src="https://img.shields.io/badge/Dataset-MPEblink_2.0-1f6feb?logo=huggingface" alt="MPEblink 2.0 dataset"></a>
+<a href="https://huggingface.co/wenzhengzeng/InstBlinkPP"><img src="https://img.shields.io/badge/Model-InstBlinkPP-e8710a?logo=huggingface" alt="Model"></a>
+<a href="#-instblink-training--inference-1"><img src="https://img.shields.io/badge/Code-Training_%26_Inference-2ea44f?logo=github&logoColor=white" alt="Code"></a></p>
 </div>
 
 <hr>
 
 <div align="center">
-<h3>[CVPR 2023] InstBlink: Real-time Multi-person Eyeblink Detection in the Wild for Untrimmed Video</h3>
+<h3>InstBlink: Real-time Multi-person Eyeblink Detection in the Wild for Untrimmed Video</h3>
+<p><b>CVPR 2023</b></p>
 <p><a href="https://wenzhengzeng.github.io/">Wenzheng Zeng</a><sup>1</sup>,
 <a href="https://scholar.google.com/citations?user=NeKBuXEAAAAJ">Yang Xiao</a><sup>1</sup>,
 Sicheng Wei<sup>1</sup>,
 Jinfang Gan<sup>1</sup>,
 Xintao Zhang<sup>1</sup>,
 <a href="https://scholar.google.com/citations?user=396o2BAAAAAJ">Zhiguo Cao</a><sup>1</sup>,
+<br>
 <a href="https://scholar.google.com/citations?user=UX5N_FQAAAAJ">Zhiwen Fang</a><sup>2</sup>,
 <a href="https://joeyzhouty.github.io/">Joey Tianyi Zhou</a><sup>3</sup></p>
 <p><sub><sup>1</sup>Huazhong University of Science and Technology, <sup>2</sup>Southern Medical University, <sup>3</sup>A&#42;STAR</sub></p>
 <p><a href="https://arxiv.org/abs/2303.16053"><img src="https://img.shields.io/badge/arXiv-2303.16053-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
-<a href="https://wenzhengzeng.github.io/mpeblink/"><img src="https://img.shields.io/badge/Project-Page-2ea44f" alt="Project Page"></a>
-<a href="https://www.youtube.com/watch?v=ngME7dym0Uk"><img src="https://img.shields.io/badge/Video-YouTube-red" alt="Video"></a>
-<a href="https://wenzhengzeng.github.io/mpeblink/static/images/cvpr23_poster.pdf"><img src="https://img.shields.io/badge/Poster-PDF-8a63d2" alt="Poster"></a>
-<a href="https://zenodo.org/record/7754768"><img src="https://img.shields.io/badge/Dataset-MPEblink_1.0-1f6feb" alt="MPEblink 1.0 dataset"></a>
-<a href="#-demo"><img src="https://img.shields.io/badge/Demo-Run-e8710a" alt="Demo"></a></p>
+<a href="https://wenzhengzeng.github.io/mpeblink/"><img src="https://img.shields.io/badge/Project-Page-2ea44f?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTEyIDJsMTAgOWgtM3YxMGgtNXYtNmgtNHY2SDVWMTFIMnoiLz48L3N2Zz4%3D" alt="Project Page"></a>
+<a href="https://www.youtube.com/watch?v=ngME7dym0Uk"><img src="https://img.shields.io/badge/Video-YouTube-red?logo=youtube&logoColor=white" alt="Video"></a>
+<a href="https://wenzhengzeng.github.io/mpeblink/static/images/cvpr23_poster.pdf"><img src="https://img.shields.io/badge/Poster-PDF-8a63d2?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTIgM2gyMHYxOEgyek00IDV2MTJsNS02IDQgNSAzLTMgNCA0VjV6IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4%3D" alt="Poster"></a>
+<a href="https://zenodo.org/record/7754768"><img src="https://img.shields.io/badge/Dataset-MPEblink_1.0-1f6feb?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTEyIDFjNSAwIDkgMS42IDkgMy43UzE3IDguNDAwIDEyIDguNDAwIDMgNi44MDAgMyA0LjcwMCA3IDEgMTIgMXpNMyA3LjUwMGMyIDEuNTAwIDUgMi4yMDAgOSAyLjIwMHM3LS43IDktMi4yMDB2NWMwIDItNCAzLjYwMC05IDMuNjAwcy05LTEuNjAwLTktMy42MDB6TTMgMTUuMzAwYzIgMS41MDAgNSAyLjIwMCA5IDIuMjAwczctLjcgOS0yLjIwMHY0YzAgMi00IDMuNzAwLTkgMy43MDBzLTktMS43MDAtOS0zLjcwMHoiLz48L3N2Zz4%3D" alt="MPEblink 1.0 dataset"></a>
+<a href="#-demo"><img src="https://img.shields.io/badge/Demo-Run-e8710a?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTUgMmwxNiAxMEw1IDIyeiIvPjwvc3ZnPg%3D%3D" alt="Demo"></a></p>
 </div>
 
 ## 📢 News
@@ -136,7 +138,7 @@ You can put some videos in `demo_video/source_video/` and get the visualization 
 
 #### Inference & Evaluation
 
-* You can download the pre-trained model at [quark Drive](https://pan.quark.cn/s/0caf047816e2) and put it in the `pretrained_models` directory.
+* You can download the pre-trained model at [Hugging Face](https://huggingface.co/wenzhengzeng/InstBlinkPP) or [Quark Drive](https://pan.quark.cn/s/0caf047816e2) and put it in the `pretrained_models` directory.
 
 * Set the annotation and raw-frame paths, then run `test_eval_instblink_plus.sh`.
 
