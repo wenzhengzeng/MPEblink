@@ -1,40 +1,48 @@
+<h1 align="center"><img src="pictures/eye_icon.svg" height="38" align="absmiddle" alt=""> MPEblink: Multi-Person Eyeblink Detection in the Wild</h1>
+<p align="center">Official datasets, models, and code for <b>InstBlink</b> (CVPR 2023) and its extension <b>InstBlink++</b></p>
+<p align="center"><img src="pictures/demo1.gif" width="50%"/><img src="pictures/demo2.gif" width="50%"/></p>
 
-<p align="center">
-  <h1 align="center">Real-time Multi-person Eyeblink Detection in the Wild <br>for Untrimmed Video</h1>
-  <p align="center">
-    <a href="https://wenzhengzeng.github.io/">Wenzheng Zeng</a><sup>1</sup>,
-<!--     · -->
-    <a href="https://scholar.google.com/citations?user=NeKBuXEAAAAJ">Yang Xiao</a><sup>1</sup>,
-<!--     · -->
-    Sicheng Wei<sup>1</sup>,
-<!--     · -->
-    <a>Jinfang Gan</a><sup>1</sup>,
-<!--     · -->
-    <a>Xintao Zhang</a><sup>1</sup>,
-<!--     · -->
-    <a href="https://scholar.google.com/citations?user=396o2BAAAAAJ">Zhiguo Cao</a><sup>1</sup>,
-<!--     · -->
-    <a href="https://scholar.google.com/citations?user=UX5N_FQAAAAJ">Zhiwen Fang</a><sup>2</sup>,
-<!--     · -->
-    <br>
-    <a href="https://joeyzhouty.github.io/">Joey Tianyi Zhou</a><sup>3</sup>
-    
-  </p>
-  <p align="center"><sup>1</sup>Huazhong University of Science and Technology, <sup>2</sup>Southern Medical University, <sup>3</sup>A*STAR </p>
-  <h3 align="center">CVPR 2023</h3>
+<div align="center">
+<h3>🔥 InstBlink++: Real-Time Multi-Person Eyeblink Detection in Untrimmed In-the-Wild Videos</h3>
+<p><a href="https://wenzhengzeng.github.io/">Wenzheng Zeng</a><sup>1,2</sup>,
+Xintao Zhang<sup>1&#42;</sup>,
+Jinfang Gan<sup>1&#42;</sup>,
+<a href="https://scholar.google.com/citations?user=NeKBuXEAAAAJ">Yang Xiao</a><sup>1‡</sup>,
+Yang Wang<sup>1</sup>,
+Yuanbo Lian<sup>1</sup>,
+<a href="https://scholar.google.com/citations?user=396o2BAAAAAJ">Zhiguo Cao</a><sup>1</sup>,
+<br>
+<a href="https://scholar.google.com/citations?user=UX5N_FQAAAAJ">Zhiwen Fang</a><sup>3</sup>,
+Difei Gao<sup>2</sup>,
+<a href="https://joeyzhouty.github.io/">Joey Tianyi Zhou</a><sup>4</sup>,
+Junsong Yuan<sup>5</sup></p>
+<p><sub><sup>1</sup>Huazhong University of Science and Technology, <sup>2</sup>National University of Singapore,<br><sup>3</sup>Southern Medical University, <sup>4</sup>A&#42;STAR, <sup>5</sup>University at Buffalo<br><sup>&#42;</sup>Core contributors and co-second authors &nbsp; <sup>‡</sup>Corresponding author</sub></p>
+<p><a href="docs/InstBlinkPP.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b" alt="Paper"></a>
+<a href="https://huggingface.co/datasets/Tao-HUST/MPEblink2.0"><img src="https://img.shields.io/badge/Dataset-MPEblink_2.0-1f6feb" alt="MPEblink 2.0 dataset"></a>
+<a href="https://pan.quark.cn/s/0caf047816e2"><img src="https://img.shields.io/badge/Model-Quark_Drive-e8710a" alt="Model"></a>
+<a href="#-instblink-training--inference-1"><img src="https://img.shields.io/badge/Code-Training_%26_Inference-2ea44f" alt="Code"></a></p>
+</div>
 
-  <h3 align="center"> <a href="https://wenzhengzeng.github.io/mpeblink/">Project Page</a> | <a href="https://arxiv.org/abs/2303.16053">Paper</a> | <a href="https://www.youtube.com/watch?v=ngME7dym0Uk">Video</a> | <a href="https://wenzhengzeng.github.io/mpeblink/static/images/cvpr23_poster.pdf">Poster</a> | <a href="https://zenodo.org/record/7754768">Dataset</a> | <a href="https://github.com/wenzhengzeng/MPEblink#-demo">Demo</a></h3>
-    
-</a> </h3>
-  <div align="center"></div>
-</p>
-<p align="center">
-    <img src="pictures/demo1.gif" width="50%"/><img src="pictures/demo2.gif" width="50%"/>
-<!--    This repository contains the official implementation of the CVPR 2023 paper: "Real-time Multi-person Eyeblink Detection in the Wild for Untrimmed Video". <br> -->
+<hr>
 
-<!--    The official implementation of the CVPR 2023 paper: "Real-time Multi-person Eyeblink Detection in the Wild for Untrimmed Video". -->
-</p>
-This repository contains the official implementation of the CVPR 2023 paper "Real-time Multi-person Eyeblink Detection in the Wild for Untrimmed Video".
+<div align="center">
+<h3>[CVPR 2023] InstBlink: Real-time Multi-person Eyeblink Detection in the Wild for Untrimmed Video</h3>
+<p><a href="https://wenzhengzeng.github.io/">Wenzheng Zeng</a><sup>1</sup>,
+<a href="https://scholar.google.com/citations?user=NeKBuXEAAAAJ">Yang Xiao</a><sup>1</sup>,
+Sicheng Wei<sup>1</sup>,
+Jinfang Gan<sup>1</sup>,
+Xintao Zhang<sup>1</sup>,
+<a href="https://scholar.google.com/citations?user=396o2BAAAAAJ">Zhiguo Cao</a><sup>1</sup>,
+<a href="https://scholar.google.com/citations?user=UX5N_FQAAAAJ">Zhiwen Fang</a><sup>2</sup>,
+<a href="https://joeyzhouty.github.io/">Joey Tianyi Zhou</a><sup>3</sup></p>
+<p><sub><sup>1</sup>Huazhong University of Science and Technology, <sup>2</sup>Southern Medical University, <sup>3</sup>A&#42;STAR</sub></p>
+<p><a href="https://arxiv.org/abs/2303.16053"><img src="https://img.shields.io/badge/arXiv-2303.16053-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
+<a href="https://wenzhengzeng.github.io/mpeblink/"><img src="https://img.shields.io/badge/Project-Page-2ea44f" alt="Project Page"></a>
+<a href="https://www.youtube.com/watch?v=ngME7dym0Uk"><img src="https://img.shields.io/badge/Video-YouTube-red" alt="Video"></a>
+<a href="https://wenzhengzeng.github.io/mpeblink/static/images/cvpr23_poster.pdf"><img src="https://img.shields.io/badge/Poster-PDF-8a63d2" alt="Poster"></a>
+<a href="https://zenodo.org/record/7754768"><img src="https://img.shields.io/badge/Dataset-MPEblink_1.0-1f6feb" alt="MPEblink 1.0 dataset"></a>
+<a href="#-demo"><img src="https://img.shields.io/badge/Demo-Run-e8710a" alt="Demo"></a></p>
+</div>
 
 ## 📢 News
 
